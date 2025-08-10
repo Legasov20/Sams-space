@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAM’S SPACE</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: #0b0f19;
+        color: #fff;
+    }
+    header {
+        background: #0e1628;
+        padding: 1em 2em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2em;
+        color: #1e90ff;
+    }
+    header p.tagline {
+        font-size: 0.9em;
+        color: #a9c9ff;
+        margin-top: 0.3em;
+        font-style: italic;
+    }
+    nav a {
+        color: #fff;
+        margin-left: 1.5em;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 2em;
+        background: linear-gradient(135deg, #0e1628, #0b0f19);
+    }
+    .hero-text {
+        flex: 1;
+        min-width: 280px;
+    }
+    .hero-text h2 {
+        font-size: 1.6em;
+        color: #a9c9ff;
+    }
+    .hero-text p {
+        margin-top: 0.5em;
+        color: #ccc;
+    }
+    .hero img {
+        flex: 1;
+        max-width: 100%;
+        border-radius: 8px;
+    }
+    .cta-buttons a {
+        display: inline-block;
+        background: #1e90ff;
+        color: #fff;
+        padding: 0.7em 1.5em;
+        border-radius: 4px;
+        text-decoration: none;
+        margin-right: 1em;
+        margin-top: 1em;
+        transition: background 0.3s;
+    }
+    .cta-buttons a:hover {
+        background: #0f6cd1;
+    }
+    section {
+        padding: 2em;
+    }
+    h2.section-title {
+        color: #1e90ff;
+        margin-bottom: 1em;
+    }
+    /* Featured Realms */
+    .realms {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5em;
+    }
+    .realm {
+        background: #142034;
+        padding: 1em;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+    }
+    .realm:hover {
+        transform: scale(0.95);
+    }
+    /* Gallery */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1em;
+    }
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+    .gallery-item img {
+        width: 100%;
+        height: auto;
+        transition: transform 0.4s ease;
+        display: block;
+    }
+    .gallery-item:hover img {
+        transform: scale(1.05);
+    }
+    .gallery-label {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: rgba(0,0,50,0.7);
+        text-align: center;
+        padding: 0.5em;
+        color: #fff;
+        font-weight: bold;
+    }
+    /* About */
+    .about {
+        background: #0e1628;
+        padding: 2em;
+        border-radius: 8px;
+    }
+    /* Footer */
+    footer {
+        background: #0b0f19;
+        color: #ccc;
+        text-align: center;
+        padding: 1em;
+        font-size: 0.9em;
+        margin-top: 2em;
+    }
+    /* Contributors Form */
+    form {
+        display: grid;
+        gap: 1em;
+        max-width: 400px;
+        margin-top: 1em;
+    }
+    form input, form textarea {
+        padding: 0.6em;
+        border: none;
+        border-radius: 4px;
+    }
+    form button {
+        padding: 0.7em;
+        background: #1e90ff;
+        border: none;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>SAM’S SPACE</h1>
+        <p class="tagline">Where invention meets illusion, and every cog turns a question — machines dream, spells compute, and wit dances in the wires.</p>
+    </div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#articles">BLOG</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h2>Gears and glyphs, circuits and sorcery, all laced with wit.</h2>
+        <p>If you're not questioning reality by the third scroll, you're doing it wrong.</p>
+        <div class="cta-buttons">
+            <a href="#gallery">VIEW GALLERY</a>
+            <a href="#articles">READ ARTICLES</a>
+        </div>
+    </div>
+    <img src="https://images.aircharterservice.com/global/aircraft-guide/group-charter/airbus-a380-1.jpg" alt="Airplane">
+</section>
+
+<section id="articles">
+    <h2 class="section-title">Featured Realms of Inquiry</h2>
+    <div class="realms" id="realms-container"></div>
+</section>
+
+<section id="gallery">
+    <h2 class="section-title">Gallery</h2>
+    <div class="gallery" id="gallery-container"></div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About Me</h2>
+    <p>Legasov_2.0 — cartographer of complexity and curator of machines, meaning, and satire. Combining engineering with storytelling to build worlds where logic and wonder intersect.</p>
+</section>
+
+<section id="contributors">
+    <h2 class="section-title">Contributors</h2>
+    <p>Want to contribute an article? Fill out the form below and it will be sent to <strong>samuelochieng8048@gmail.com</strong>.</p>
+    <form action="mailto:samuelochieng8048@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="article" placeholder="Your Article" rows="6" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<footer>
+    Location: DeKUT Kenya | WhatsApp: +254 711 636379  
+    <br>© 2025 SAM’S SPACE. All rights reserved.
+</footer>
+
+<script>
+    // Articles JSON
+    const articlesData = [
+        { title: "Electronics", desc: "Circuits whispering binary poetry in the language of logic." },
+        { title: "Aviation", desc: "Gravity’s polite refusal, signed by wings and wind." },
+        { title: "Fantasy Lores", desc: "Where dragons meet data packets and wizards debug reality." },
+        { title: "Fandom Engineering Feats", desc: "Blueprints born from the stubborn love of fictional worlds." },
+        { title: "Marine Tech", desc: "Machines that surf both wave and whim." },
+        { title: "Dynamic Life", desc: "The art of adapting before the loading bar finishes." }
+    ];
+
+    // Gallery JSON
+    const galleryData = [
+        { name: "Airplane", url: "https://images.aircharterservice.com/global/aircraft-guide/group-charter/airbus-a380-1.jpg" },
+        { name: "Semiconductor Fab", url: "https://techovedas.com/wp-content/uploads/2024/01/Technician-with-wafer-in-semiconductor-FAB.webp" },
+        { name: "Shipwreck", url: "https://cdn.theatlantic.com/media/img/photo/2012/01/the-wreck-of-the-costa-concordia/c01_36991800-1/original.jpg" },
+        { name: "Books", url: "https://theartoflutherie.com/wp-content/uploads/2025/01/Best-Guitar-Building-Books-v3.jpg" },
+        { name: "Smiling People", url: "https://images.stockcake.com/public/e/1/1/e11884e9-82d6-4c5b-a7b6-8619ecefc303_large/joyful-smiling-girl-stockcake.jpg" },
+        { name: "Cockpit", url: "https://t3.ftcdn.net/jpg/07/55/10/76/360_F_755107684_iY5Hi480OSeBt840hlj6ej3r4OfTRNfr.jpg" },
+        { name: "Oil Rig", url: "https://www.rmg.co.uk/sites/default/files/styles/full_width_1440/public/2021-07/PIC_We-Drift-Like-Worried-Fire-web.jpg.webp?itok=B1v939N9" },
+        { name: "Grand Canyon", url: "https://npf-prod.imgix.net/uploads/shutterstock_97706066_1.jpg?auto=compress,format&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=900&q=80&w=1600" }
+    ];
+
+    // Populate Articles
+    const realmsContainer = document.getElementById('realms-container');
+    articlesData.forEach(article => {
+        const div = document.createElement('div');
+        div.className = 'realm';
+        div.innerHTML = `<h3>${article.title}</h3><p>${article.desc}</p>`;
+        realmsContainer.appendChild(div);
+    });
+
+    // Populate Gallery
+    const galleryContainer = document.getElementById('gallery-container');
+    galleryData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.innerHTML = `<img src="${item.url}" alt="${item.name}"><div class="gallery-label">${item.name}</div>`;
+        galleryContainer.appendChild(div);
+    });
+</script>
+
+</body>
+</html>
